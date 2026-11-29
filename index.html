@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>動力學課程筆記｜my-courses</title>
+  <title>課程筆記與講義｜my-courses</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      max-width: 820px;
+      max-width: 860px;
       margin: 40px auto;
       padding: 0 20px;
       line-height: 1.7;
@@ -19,6 +19,12 @@
       padding-bottom: 10px;
       color: #111827;
     }
+    h2.section-title {
+      margin-top: 32px;
+      margin-bottom: 14px;
+      font-size: 1.3rem;
+      color: #111827;
+    }
     .card {
       background: #ffffff;
       border: 1px solid #e5e7eb;
@@ -27,14 +33,17 @@
       margin-bottom: 16px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
-    .card h2 {
+    .card h3 {
       margin-top: 0;
-      font-size: 1.15rem;
+      margin-bottom: 8px;
+      font-size: 1.12rem;
       color: #1d4ed8;
+    }
+    .card p {
+      margin: 6px 0 12px;
     }
     a.pdf-link {
       display: inline-block;
-      margin-top: 8px;
       padding: 8px 14px;
       background-color: #2563eb;
       color: #ffffff;
@@ -53,25 +62,35 @@
   </style>
 </head>
 <body>
-  <h1>動力學課程筆記與講義</h1>
-  <p>點擊下方按鈕即可在瀏覽器開啟對應章節的講義 PDF：</p>
+  <h1>課程筆記與講義總覽</h1>
+  <p>點擊下方按鈕即可在瀏覽器開啟對應單元的講義 PDF：</p>
+
+  <h2 class="section-title">動力學</h2>
 
   <div class="card">
-    <h2>2-8 切線法線座標（含習題 24）</h2>
-    <p>重點：加速度拆解 <code>a = v̇ e_t + (v²/ρ) e_n</code>、弧長 <code>ds = ρ dθ</code>、直線／等速率／圓周運動特例。</p>
-    <a class="pdf-link" href="./動力學_2-8_切線法線座標_加習題24_修正%20(1110).pdf" target="_blank">開啟 2-8 講義 PDF</a>
+    <h3>2-8 切線法線座標（含習題 24）</h3>
+    <p>重點：加速度拆解 <code>a = v̇ e_t + (v²/ρ) e_n</code>、弧長 <code>ds = ρ dθ</code>、直線／等速率／圓周運動特例與例題／習題演練。</p>
+    <a class="pdf-link" href="./%E5%8B%95%E5%8A%9B%E5%AD%B8_2-8_%E5%88%87%E7%B7%9A%E6%B3%95%E7%B7%9A%E5%BA%A7%E6%A8%99_%E5%8A%A0%E7%BF%92%E9%A1%8C24_%E4%BF%AE%E6%AD%A3%20(1110).pdf" target="_blank">開啟 2-8 講義 PDF</a>
   </div>
 
   <div class="card">
-    <h2>2-9 兩質點相對運動複習（含例題 2-26 與習題 26）</h2>
-    <p>重點：<code>r_A = r_B + r_A/B</code>、<code>v_A = v_B + v_A/B</code>、<code>a_A = a_B + a_A/B</code> 與下標加減規則。</p>
-    <a class="pdf-link" href="./動力學_2-9_相對運動複習_1110_加例題2-26與習題26.pdf" target="_blank">開啟 2-9 講義 PDF</a>
+    <h3>2-9 兩質點相對運動複習（含例題 2-26 與習題 26）</h3>
+    <p>重點：相對位置 <code>r_A = r_B + r_A/B</code>、相對速度 <code>v_A = v_B + v_A/B</code>、相對加速度 <code>a_A = a_B + a_A/B</code> 與下標加減規則。</p>
+    <a class="pdf-link" href="./%E5%8B%95%E5%8A%9B%E5%AD%B8_2-9_%E7%9B%B8%E5%B0%8D%E9%81%8B%E5%8B%95%E8%A4%87%E7%BF%92_1110_%E5%8A%A0%E4%BE%8B%E9%A1%8C2-26%E8%88%87%E7%BF%92%E9%A1%8C26.pdf" target="_blank">開啟 2-9 講義 PDF</a>
   </div>
 
   <div class="card">
-    <h2>3-3 與 3-4 質點系與相依運動複習</h2>
-    <p>重點：內力成對抵消、質心運動 <code>ΣF = m a_G</code>、繩長不變微分求速度與加速度關係。</p>
-    <a class="pdf-link" href="./動力學_3-3與3-4_質點系與相依運動複習_1124A%20(1).pdf" target="_blank">開啟 3-3、3-4 講義 PDF</a>
+    <h3>3-3 與 3-4 質點系與相依運動複習</h3>
+    <p>重點：內力成對抵消、質心運動 <code>ΣF = m a_G</code>、繩長不變微分求速度與加速度關係及滑輪系統聯立求解。</p>
+    <a class="pdf-link" href="./%E5%8B%95%E5%8A%9B%E5%AD%B8_3-3%E8%88%873-4_%E8%B3%AA%E9%BB%9E%E7%B3%BB%E8%88%87%E7%9B%B8%E4%BE%9D%E9%81%8B%E5%8B%95%E8%A4%87%E7%BF%92_1124A%20(1).pdf" target="_blank">開啟 3-3、3-4 講義 PDF</a>
+  </div>
+
+  <h2 class="section-title">工程數學（一）</h2>
+
+  <div class="card">
+    <h3>第 3 章 Part I 拉普拉斯轉換（意義、定義、轉換表與第一平移定理）</h3>
+    <p>重點：拉普拉斯轉換定義 <code>F(s) = ∫₀^∞ e^(-st) f(t) dt</code>、基本轉換表、第一平移定理與配方反轉換。</p>
+    <a class="pdf-link" href="./%E5%B7%A5%E6%95%B8%E7%AC%AC3%E7%AB%A0_PartI_%E6%8B%89%E6%99%AE%E6%8B%89%E6%96%AF%E4%B8%80_%E6%84%8F%E7%BE%A9%E5%AE%9A%E7%BE%A9%E8%BD%89%E6%8F%9B%E8%A1%A8%E8%88%87%E7%AC%AC%E4%B8%80%E5%B9%B3%E7%A7%BB_v2.pdf" target="_blank">開啟第 3 章 Part I 講義 PDF</a>
   </div>
 </body>
 </html>
