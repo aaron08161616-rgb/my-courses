@@ -3,94 +3,283 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>課程筆記與講義｜my-courses</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      max-width: 860px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.7;
-      color: #1f2937;
-      background-color: #f9fafb;
-    }
-    h1 {
-      border-bottom: 2px solid #2563eb;
-      padding-bottom: 10px;
-      color: #111827;
-    }
-    h2.section-title {
-      margin-top: 32px;
-      margin-bottom: 14px;
-      font-size: 1.3rem;
-      color: #111827;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 18px 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    }
-    .card h3 {
-      margin-top: 0;
-      margin-bottom: 8px;
-      font-size: 1.12rem;
-      color: #1d4ed8;
-    }
-    .card p {
-      margin: 6px 0 12px;
-    }
-    a.pdf-link {
-      display: inline-block;
-      padding: 8px 14px;
-      background-color: #2563eb;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-    a.pdf-link:hover {
-      background-color: #1d4ed8;
-    }
-    code {
-      background: #f3f4f6;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-  </style>
+  <title>115-1 學期課程學習筆記</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 MathJax 以支援數學公式渲染 -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-<body>
-  <h1>課程筆記與講義總覽</h1>
-  <p>點擊下方按鈕即可在瀏覽器開啟對應單元的講義 PDF：</p>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <!-- 頂部導覽列 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">115-1 課程學習筆記</h1>
+        <p class="text-xs text-slate-500">點擊卡片展開重點，勾選進度會自動保存在本機瀏覽器</p>
+      </div>
+      <div class="text-sm font-medium text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-full self-start sm:self-auto" id="progress-badge">
+        完成進度：0 / 0
+      </div>
+    </div>
+  </header>
 
-  <h2 class="section-title">動力學</h2>
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <!-- 篩選與搜尋區 -->
+    <section class="flex flex-col sm:flex-row gap-3">
+      <div id="subject-filters" class="flex flex-wrap gap-2 flex-1"></div>
+      <input
+        id="search-input"
+        type="text"
+        placeholder="搜尋關鍵字、公式或章節..."
+        class="px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      />
+    </section>
 
-  <div class="card">
-    <h3>2-8 切線法線座標（含習題 24）</h3>
-    <p>重點：加速度拆解 <code>a = v̇ e_t + (v²/ρ) e_n</code>、弧長 <code>ds = ρ dθ</code>、直線／等速率／圓周運動特例與例題／習題演練。</p>
-    <a class="pdf-link" href="./%E5%8B%95%E5%8A%9B%E5%AD%B8_2-8_%E5%88%87%E7%B7%9A%E6%B3%95%E7%B7%9A%E5%BA%A7%E6%A8%99_%E5%8A%A0%E7%BF%92%E9%A1%8C24_%E4%BF%AE%E6%AD%A3%20(1110).pdf" target="_blank">開啟 2-8 講義 PDF</a>
-  </div>
+    <!-- 筆記卡片列表 -->
+    <section id="notes-container" class="space-y-4"></section>
+  </main>
 
-  <div class="card">
-    <h3>2-9 兩質點相對運動複習（含例題 2-26 與習題 26）</h3>
-    <p>重點：相對位置 <code>r_A = r_B + r_A/B</code>、相對速度 <code>v_A = v_B + v_A/B</code>、相對加速度 <code>a_A = a_B + a_A/B</code> 與下標加減規則。</p>
-    <a class="pdf-link" href="./%E5%8B%95%E5%8A%9B%E5%AD%B8_2-9_%E7%9B%B8%E5%B0%8D%E9%81%8B%E5%8B%95%E8%A4%87%E7%BF%92_1110_%E5%8A%A0%E4%BE%8B%E9%A1%8C2-26%E8%88%87%E7%BF%92%E9%A1%8C26.pdf" target="_blank">開啟 2-9 講義 PDF</a>
-  </div>
+  <script>
+    // ==========================================
+    // 1. 課程與筆記內容（已加入工程數學第3章拉普拉斯轉換）
+    // ==========================================
+    const STUDY_DATA = [
+      {
+        id: "em-ch3-p1",
+        subject: "工程數學(一)",
+        week: "Ch3 · Part I",
+        title: "拉普拉斯轉換定義、基本轉換表與第一平移定理",
+        summary: "將時域微分方程轉為 s 域代數問題。掌握基本函數轉換表、線性性質、配方法與極點位置意義。",
+        points: [
+          "定義式：$F(s) = \\mathcal{L}\\{f(t)\\} = \\int_{0}^{\\infty} e^{-st}f(t)\\,dt$（s 越大衰減越快，只看早期行為）。",
+          "核心基本表：$\\mathcal{L}\\{1\\}=\\frac{1}{s}$、$\\mathcal{L}\\{t^n\\}=\\frac{n!}{s^{n+1}}$、$\\mathcal{L}\\{e^{at}\\}=\\frac{1}{s-a}$、$\\mathcal{L}\\{\\sin\\omega t\\}=\\frac{\\omega}{s^2+\\omega^2}$、$\\mathcal{L}\\{\\cos\\omega t\\}=\\frac{s}{s^2+\\omega^2}$。",
+          "乘積處理：轉換無乘積公式（$\\mathcal{L}\\{fg\\} \\neq F\\cdot G$），遇到 $\\sin^2 t$ 或 $\\cos^2 2t$ 需先用半角公式拆開。",
+          "第一平移定理（s 軸平移）：$\\mathcal{L}\\{e^{at}f(t)\\} = F(s-a)$；反轉換遇到二次分母先配方成 $(s-a)^2+\\omega^2$，分子需湊出 $(s-a)$ 與 $\\omega$。",
+          "極點與穩定性：分母根即為極點，實部管衰減/成長（左半平面才穩定）、虛部管振盪頻率。"
+        ],
+        noteLink: "https://dofliu.github.io/dofLab-courses/courses/engineering-math/t08.html"
+      },
+      {
+        id: "em-ch3-p2",
+        subject: "工程數學(一)",
+        week: "Ch3 · Part II",
+        title: "微分定理、解初值問題(IVP)與部分分式拆解",
+        summary: "利用微分定理在第一步就將初始條件代入，透過遮蓋法與比較係數拆解部分分式，並用初/終值定理驗算。",
+        points: [
+          "微分與積分定理：$\\mathcal{L}\\{f'(t)\\} = sF(s)-f(0)$；$\\mathcal{L}\\{f''(t)\\} = s^2F(s)-sf(0)-f'(0)$；$\\mathcal{L}\\{\\int_0^t f(\\tau)d\\tau\\} = \\frac{F(s)}{s}$。",
+          "解題三步驟：① 兩邊取 $\\mathcal{L}$ 轉為代數方程並代初值 → ② 移項解出 $Y(s)$ 並做部分分式 → ③ 查表反轉換回 $y(t)$。",
+          "部分分式三型：相異實根用遮蓋法 $\\frac{A}{s-p}$；重根需寫滿 $\\frac{B}{s-p}+\\frac{C}{(s-p)^2}$；共軛複根分子設 $Bs+C$ 再配方。",
+          "乘 t 公式（共振關鍵）：$\\mathcal{L}\\{tf(t)\\} = -F'(s)$，重極點 $\\pm i\\omega$ 對應時域乘上 $t$ 產生共振。",
+          "驗算雙神器：初值定理 $f(0^+)=\\lim_{s\\to\\infty} sF(s)$；終值定理 $f(\\infty)=\\lim_{s\\to 0} sF(s)$（僅限極點全在左半平面時可用）。"
+        ],
+        noteLink: "https://dofliu.github.io/dofLab-courses/courses/engineering-math/t10.html"
+      },
+      {
+        id: "em-ch3-p3",
+        subject: "工程數學(一)",
+        week: "Ch3 · Part III",
+        title: "單位步階、第二平移、脈衝函數、摺積與轉移函數",
+        summary: "處理分段開關外力與瞬間敲擊脈衝，並透過轉移函數 H(s) 直接判讀系統自然頻率、阻尼比與穩態。",
+        points: [
+          "單位步階分段寫法：每到分段點 $t=a$，加上「新值減舊值」乘以 $u(t-a)$，且 $\\mathcal{L}\\{u(t-a)\\} = \\frac{e^{-as}}{s}$。",
+          "第二平移定理（t 軸延遲）：$\\mathcal{L}\\{f(t-a)u(t-a)\\} = e^{-as}F(s)$；若函數未平移則用 $\\mathcal{L}\\{g(t)u(t-a)\\} = e^{-as}\\mathcal{L}\\{g(t+a)\\}$。",
+          "脈衝函數 $\\delta(t-a)$：代表面積為 1 的瞬間敲擊，具有篩選性質，轉換為 $\\mathcal{L}\\{\\delta(t-a)\\} = e^{-as}$，$\\mathcal{L}\\{\\delta(t)\\} = 1$。",
+          "摺積定理：s 域相乘等於時域摺積 $\\mathcal{L}^{-1}\\{F(s)G(s)\\} = (f*g)(t) = \\int_0^t f(\\tau)g(t-\\tau)\\,d\\tau$。",
+          "轉移函數 $H(s) = \\frac{Y(s)}{U(s)}$：零初始條件下系統的完整描述，$h(t)=\\mathcal{L}^{-1}\\{H(s)\\}$ 為脈衝響應，直流增益 $H(0)$ 為單位步階穩態值。"
+        ],
+        noteLink: "https://dofliu.github.io/dofLab-courses/courses/engineering-math/t12.html"
+      },
+      {
+        id: "em-ch3-ai",
+        subject: "工程數學(一)",
+        week: "Ch3 · 實戰與防錯",
+        title: "AI 輔助驗證重點與高頻易錯檢查表",
+        summary: "整理本章在手算與使用 AI 輔助推導時最常出錯的 5 個地雷區與自我驗證標準流程。",
+        points: [
+          "符號地雷：$\\mathcal{L}\\{e^{-4t}\\} = \\frac{1}{s+4}$（負號進分母要變加號），常誤寫成 $\\frac{1}{s-4}$。",
+          "三角分子口訣：$\\sin\\omega t$ 分子是常數 $\\omega$（因 $\\sin 0 = 0$）；$\\cos\\omega t$ 分子是 $s$（因 $\\cos 0 = 1$）。",
+          "第二平移陷阱：算 $\\mathcal{L}\\{t\\,u(t-2)\\}$ 時，必須先把 $t$ 換成 $(t+2)$ 再轉換，得 $e^{-2s}(\\frac{1}{s^2}+\\frac{2}{s})$。",
+          "部分分式漏項：遇到重根 $s^2(s+1)$ 不可漏掉 $\\frac{A}{s}$；遇到假分式（分子次數 $\\ge$ 分母）需先長除出常數項 $K\\delta(t)$。",
+          "標準交卷驗算：每題解完必做兩件事——代回 $t=0$ 檢查初始條件，並用 $\\lim_{s\\to\\infty} sY(s)$ 核對初值定理。"
+        ],
+        noteLink: "https://dofliu.github.io/dofLab-courses/courses/engineering-math/"
+      },
+      {
+        id: "calc-w1",
+        subject: "微積分",
+        week: "Week 01",
+        title: "函數的極限與連續性",
+        summary: "掌握左右極限存在條件、夾擠定理，以及判斷函數在某點連續的三個要件。",
+        points: [
+          "極限存在若且唯若左極限等於右極限。",
+          "夾擠定理常用於處理含有 $\\sin(1/x)$ 或 $\\cos(1/x)$ 的震盪函數。",
+          "連續性三條件：$f(a)$ 有定義、極限存在、極限值等於 $f(a)$。"
+        ],
+        noteLink: "#calc-w1-detail"
+      },
+      {
+        id: "la-w1",
+        subject: "線性代數",
+        week: "Week 01",
+        title: "聯立線性方程組與高斯消去法",
+        summary: "透過基本列運算將增廣矩陣化為列簡梯形（RREF），判斷解的唯一性。",
+        points: [
+          "三種基本列運算不改變方程組的解集合。",
+          "樞紐元（Pivot）個數等於未知數個數時，系統有唯一解。",
+          "若出現 $[0\\ 0\\ \\dots\\ 0 \\mid c]$ 且 $c \\neq 0$，則系統無解（不相容）。"
+        ],
+        noteLink: "#la-w1-detail"
+      },
+      {
+        id: "cs-w1",
+        subject: "資料結構",
+        week: "Week 01",
+        title: "時間複雜度與 Big-O 表示法",
+        summary: "學會評估演算法在最壞情況下的執行時間成長趨勢。",
+        points: [
+          "常見複雜度排序：$O(1) < O(\\log n) < O(n) < O(n \\log n) < O(n^2) < O(2^n)$。",
+          "分析時保留最高次方項並忽略常數係數。",
+          "二分搜尋法每次將搜尋區間減半，時間複雜度為 $O(\\log n)$。"
+        ],
+        noteLink: "#cs-w1-detail"
+      }
+    ];
 
-  <div class="card">
-    <h3>3-3 與 3-4 質點系與相依運動複習</h3>
-    <p>重點：內力成對抵消、質心運動 <code>ΣF = m a_G</code>、繩長不變微分求速度與加速度關係及滑輪系統聯立求解。</p>
-    <a class="pdf-link" href="./%E5%8B%95%E5%8A%9B%E5%AD%B8_3-3%E8%88%873-4_%E8%B3%AA%E9%BB%9E%E7%B3%BB%E8%88%87%E7%9B%B8%E4%BE%9D%E9%81%8B%E5%8B%95%E8%A4%87%E7%BF%92_1124A%20(1).pdf" target="_blank">開啟 3-3、3-4 講義 PDF</a>
-  </div>
+    // ==========================================
+    // 2. 以下為互動邏輯
+    // ==========================================
+    const STORAGE_KEY = "study_115_1_completed";
+    let completedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let currentSubject = "全部";
+    let searchKeyword = "";
 
-  <h2 class="section-title">工程數學（一）</h2>
+    const filtersEl = document.getElementById("subject-filters");
+    const containerEl = document.getElementById("notes-container");
+    const searchEl = document.getElementById("search-input");
+    const badgeEl = document.getElementById("progress-badge");
 
-  <div class="card">
-    <h3>第 3 章 Part I 拉普拉斯轉換（意義、定義、轉換表與第一平移定理）</h3>
-    <p>重點：拉普拉斯轉換定義 <code>F(s) = ∫₀^∞ e^(-st) f(t) dt</code>、基本轉換表、第一平移定理與配方反轉換。</p>
-    <a class="pdf-link" href="./%E5%B7%A5%E6%95%B8%E7%AC%AC3%E7%AB%A0_PartI_%E6%8B%89%E6%99%AE%E6%8B%89%E6%96%AF%E4%B8%80_%E6%84%8F%E7%BE%A9%E5%AE%9A%E7%BE%A9%E8%BD%89%E6%8F%9B%E8%A1%A8%E8%88%87%E7%AC%AC%E4%B8%80%E5%B9%B3%E7%A7%BB_v2.pdf" target="_blank">開啟第 3 章 Part I 講義 PDF</a>
-  </div>
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(completedIds));
+      updateBadge();
+    }
+
+    function updateBadge() {
+      badgeEl.textContent = `完成進度：${completedIds.length} / ${STUDY_DATA.length}`;
+    }
+
+    function renderFilters() {
+      const subjects = ["全部", ...new Set(STUDY_DATA.map(item => item.subject))];
+      filtersEl.innerHTML = subjects.map(sub => {
+        const active = sub === currentSubject;
+        return `
+          <button
+            onclick="selectSubject('${sub}')"
+            class="px-3 py-1.5 text-sm rounded-lg font-medium transition ${
+              active
+                ? "bg-indigo-600 text-white shadow-sm"
+                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+            }"
+          >${sub}</button>
+        `;
+      }).join("");
+    }
+
+    function renderNotes() {
+      const filtered = STUDY_DATA.filter(item => {
+        const matchSubject = currentSubject === "全部" || item.subject === currentSubject;
+        const text = `${item.subject} ${item.week} ${item.title} ${item.summary} ${item.points.join(" ")}`.toLowerCase();
+        const matchKeyword = text.includes(searchKeyword.toLowerCase());
+        return matchSubject && matchKeyword;
+      });
+
+      if (filtered.length === 0) {
+        containerEl.innerHTML = `<div class="text-center py-12 text-slate-400 bg-white rounded-xl border border-slate-200">找不到符合條件的筆記內容</div>`;
+        return;
+      }
+
+      containerEl.innerHTML = filtered.map(item => {
+        const isDone = completedIds.includes(item.id);
+        const hasExternalLink = item.noteLink && item.noteLink.startsWith("http");
+        return `
+          <article class="bg-white rounded-xl border ${isDone ? "border-emerald-300 bg-emerald-50/20" : "border-slate-200"} p-5 shadow-sm transition">
+            <div class="flex items-start justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-semibold">${item.subject}</span>
+                  <span class="text-slate-400 font-mono">${item.week}</span>
+                </div>
+                <h2 class="text-lg font-bold text-slate-900 ${isDone ? "line-through text-slate-400" : ""}">${item.title}</h2>
+              </div>
+              <label class="flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer select-none shrink-0">
+                <input
+                  type="checkbox"
+                  ${isDone ? "checked" : ""}
+                  onchange="toggleComplete('${item.id}')"
+                  class="w-4 h-4 accent-emerald-600 rounded"
+                />
+                已複習
+              </label>
+            </div>
+
+            <p class="mt-2 text-sm text-slate-600">${item.summary}</p>
+
+            <details class="mt-3 group" ${currentSubject === "工程數學(一)" ? "open" : ""}>
+              <summary class="text-sm font-medium text-indigo-600 cursor-pointer hover:text-indigo-800 select-none">
+                展開本章核心重點（${item.points.length} 項）
+              </summary>
+              <div class="mt-2.5 border-t border-slate-100 pt-2.5 space-y-3">
+                <ul class="pl-5 list-disc space-y-2 text-sm text-slate-700 leading-relaxed">
+                  ${item.points.map(pt => `<li>${pt}</li>`).join("")}
+                </ul>
+                ${hasExternalLink ? `
+                  <div class="pt-1">
+                    <a href="${item.noteLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded">
+                      前往對應互動模擬網站 →
+                    </a>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          </article>
+        `;
+      }).join("");
+
+      // 重新渲染數學公式
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([containerEl]);
+      }
+    }
+
+    window.selectSubject = function(subject) {
+      currentSubject = subject;
+      renderFilters();
+      renderNotes();
+    };
+
+    window.toggleComplete = function(id) {
+      if (completedIds.includes(id)) {
+        completedIds = completedIds.filter(item => item !== id);
+      } else {
+        completedIds.push(id);
+      }
+      saveProgress();
+      renderNotes();
+    };
+
+    searchEl.addEventListener("input", (e) => {
+      searchKeyword = e.target.value;
+      renderNotes();
+    });
+
+    // 初始化
+    updateBadge();
+    renderFilters();
+    renderNotes();
+  </script>
 </body>
 </html>
